@@ -20,8 +20,8 @@
 			"reason": "Emitted by the Nightwatch reporter from native run data or configuration"
 		},
 		"timestamp": {
-			"supported": false,
-			"reason": "The Nightwatch reporter does not emit this optional property"
+			"supported": true,
+			"reason": "Generated at report write time as an ISO 8601 timestamp"
 		},
 		"generatedBy": {
 			"supported": true,

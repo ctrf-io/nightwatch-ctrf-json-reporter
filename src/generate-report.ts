@@ -129,6 +129,7 @@ export default class GenerateCtrfReport {
 
 		this.getTestsFromResults(results);
 		this.getTestTotals(this.ctrfReport.results.tests);
+		this.ctrfReport.timestamp = new Date().toISOString();
 		this.writeReportToFile(this.ctrfReport);
 
 		done();

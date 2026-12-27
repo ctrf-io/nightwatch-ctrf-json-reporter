@@ -1,8 +1,42 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { validateStrict } from "ctrf";
+import { vi } from "vitest";
 import GenerateCtrfReport from "../src/generate-report";
 
 describe("GenerateCtrfReport", () => {
+	it("timestamps each report when it is written", () => {
+		const reporter = new GenerateCtrfReport();
+		const outputDir = mkdtempSync(path.join(tmpdir(), "ctrf-timestamp-"));
+		vi.useFakeTimers();
+		try {
+			for (const timestamp of [
+				"2026-01-01T00:00:01.234Z",
+				"2026-01-01T00:00:02.345Z",
+			]) {
+				vi.setSystemTime(new Date(timestamp));
+				reporter.write(
+					{
+						startTimestamp: "2025-12-31T23:59:59Z",
+						endTimestamp: "2026-01-01T00:00:00Z",
+						modules: {},
+					} as never,
+					{ globals: { ctrf: { outputDir } } } as never,
+					() => {},
+				);
+				const report = JSON.parse(
+					readFileSync(path.join(outputDir, reporter.filename), "utf8"),
+				);
+				expect(report.timestamp).toBe(timestamp);
+			}
+		} finally {
+			vi.useRealTimers();
+			rmSync(outputDir, { recursive: true, force: true });
+		}
+	});
+
 	it("maps Nightwatch completed and skipped tests to CTRF results", () => {
 		const reporter = new GenerateCtrfReport();
 		const tests = reporter.getTestsFromModule(
