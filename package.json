@@ -74,7 +74,7 @@
 		"vitest": "5.1.2",
 		"@typescript/native": "npm:typescript@7.0.2",
 		"nightwatch": "3.16.0",
-		"ajv": "8.20.0",
+		"ajv": "8.21.0",
 		"ajv-formats": "3.0.1"
 	},
 	"dependencies": {
